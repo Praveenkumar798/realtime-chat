@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Real-time group chat application with WebSocket support">
+  <title>ChatPulse — Real-Time Group Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-container">
+      <div class="brand">
+        <div class="brand-icon">💬</div>
+        <h1>ChatPulse</h1>
+        <p class="brand-tagline">Real-time group chat. No friction.</p>
+      </div>
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="auth-username">Username</label>
+          <input type="text" id="auth-username" placeholder="Enter username" minlength="3" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="Enter password" minlength="6" required autocomplete="current-password">
+        </div>
+        <div id="auth-error" class="error-msg"></div>
+        <button type="submit" id="login-btn" class="btn btn-primary">Login</button>
+        <button type="button" id="register-btn" class="btn btn-secondary">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div id="chat-screen" class="screen">
+    <div class="chat-layout">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h2>💬 ChatPulse</h2>
+          <button id="toggle-sidebar" class="btn-icon" title="Toggle sidebar">☰</button>
+        </div>
+
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <span id="current-username">User</span>
+          <button id="logout-btn" class="btn-icon" title="Logout">🚪</button>
+        </div>
+
+        <div class="room-section">
+          <div class="room-header">
+            <h3>Rooms</h3>
+            <button id="create-room-btn" class="btn-icon" title="Create room">➕</button>
+          </div>
+          <div id="room-list" class="room-list">
+            <div class="empty-state">No rooms yet. Create one!</div>
+          </div>
+        </div>
+
+        <div class="online-section">
+          <h3>Online <span id="online-count" class="badge">0</span></h3>
+          <div id="online-users" class="online-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Chat -->
+      <main class="chat-main">
+        <div id="chat-header" class="chat-header">
+          <button id="mobile-menu" class="btn-icon mobile-only">☰</button>
+          <div class="chat-header-info">
+            <h3 id="room-name">Select a room</h3>
+            <span id="room-status" class="room-status"></span>
+          </div>
+        </div>
+
+        <div id="messages-container" class="messages-container">
+          <div class="welcome-message">
+            <div class="welcome-icon">🏠</div>
+            <h3>Welcome to ChatPulse</h3>
+            <p>Select a room from the sidebar or create a new one to start chatting.</p>
+          </div>
+        </div>
+
+        <div id="typing-indicator" class="typing-indicator" style="display:none">
+          <span class="typing-dots"><span></span><span></span><span></span></span>
+          <span id="typing-user"></span> is typing...
+        </div>
+
+        <form id="message-form" class="message-form" style="display:none">
+          <input type="text" id="message-input" placeholder="Type a message..." maxlength="1000" autocomplete="off">
+          <button type="submit" class="btn btn-send" title="Send">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+          </button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Room Modal -->
+  <div id="create-room-modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <h3>Create New Room</h3>
+      <form id="create-room-form">
+        <div class="form-group">
+          <label for="room-name-input">Room Name</label>
+          <input type="text" id="room-name-input" placeholder="e.g. General, Design Team" maxlength="50" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-room" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
