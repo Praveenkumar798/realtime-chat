@@ -1,5 +1,23 @@
 # ChatPulse — Real-Time Group Chat
 
+<div align="center">
+
+**Real-time group messaging**
+
+[![Developer](https://img.shields.io/badge/Developer-Praveen%20Kumar-2563EB?style=for-the-badge&logo=github)](https://github.com/Praveenkumar798)
+
+</div>
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+ A[Browser] --> B[Express authentication]
+ B --> C[Socket.IO rooms]
+ C --> D[JSON persistence]
+```
+
+
 A WebSocket-based real-time group chat application built with Node.js, Express, and Socket.IO.
 
 ## Features
@@ -90,3 +108,10 @@ realtime-chat/
 ## License
 
 MIT
+
+
+## Deployment review checklist
+
+- Use synthetic demo data and environment variables for credentials.
+- Review dependencies and access controls before public deployment.
+- Run documented setup and tests before releasing changes.
